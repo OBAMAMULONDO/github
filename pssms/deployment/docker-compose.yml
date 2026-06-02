@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: pssms
+    ports: ["3306:3306"]
+    volumes:
+      - ./../database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - db_data:/var/lib/mysql
+  backend:
+    build: ../backend
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: rootpass
+      DB_NAME: pssms
+      JWT_SECRET: change_this_super_secret_key
+      CLIENT_URL: http://localhost:8080
+    ports: ["4000:4000"]
+    depends_on: [db]
+  frontend:
+    build: ../frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+volumes:
+  db_data:

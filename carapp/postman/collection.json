@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "DriveGo — Car Rental API",
+    "_postman_id": "a9b1d4f0-1234-4321-8888-abcdefabcdef",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Register", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/register", "body": {"mode":"raw","raw":"{\n  \"name\":\"Jane\",\n  \"email\":\"jane@example.com\",\n  \"password\":\"Secret@123\"\n}"} } },
+        { "name": "Login",    "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/login", "body": {"mode":"raw","raw":"{\n  \"email\":\"admin@drivego.com\",\n  \"password\":\"Admin@123\"\n}"} } },
+        { "name": "Me", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/auth/me" } }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": "{{baseUrl}}/vehicles?page=1&limit=12" } },
+        { "name": "Get",  "request": { "method": "GET", "url": "{{baseUrl}}/vehicles/:id" } },
+        { "name": "Availability", "request": { "method": "GET", "url": "{{baseUrl}}/vehicles/:id/availability?pickupDate=2026-06-10&returnDate=2026-06-15" } }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        { "name": "Create", "request": { "method": "POST", "header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/bookings", "body": {"mode":"raw","raw":"{\n  \"vehicle\":\"<vehicleId>\",\n  \"pickupDate\":\"2026-06-10\",\n  \"returnDate\":\"2026-06-15\",\n  \"paymentMethod\":\"cash\"\n}"} } },
+        { "name": "Mine",   "request": { "method": "GET",  "header":[{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/bookings/me" } },
+        { "name": "All (admin)", "request": { "method": "GET", "header":[{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/bookings?status=pending" } },
+        { "name": "Set status",  "request": { "method": "PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/bookings/:id/status", "body":{"mode":"raw","raw":"{\"status\":\"confirmed\"}"} } },
+        { "name": "Cancel",      "request": { "method": "POST", "header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/bookings/:id/cancel", "body":{"mode":"raw","raw":"{\"reason\":\"plans changed\"}"} } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Stats",  "request": { "method": "GET", "header":[{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/dashboard/stats" } },
+        { "name": "Recent", "request": { "method": "GET", "header":[{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/dashboard/recent" } }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        { "name": "Bookings CSV", "request": { "method": "GET", "header":[{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/reports/bookings.csv" } },
+        { "name": "Vehicles CSV", "request": { "method": "GET", "header":[{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/reports/vehicles.csv" } },
+        { "name": "Invoice PDF",  "request": { "method": "GET", "header":[{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/reports/invoice/:id.pdf" } }
+      ]
+    }
+  ]
+}

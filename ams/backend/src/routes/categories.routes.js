@@ -1,0 +1,11 @@
+const r = require('express').Router();
+const { authenticate, authorize } = require('../middleware/auth');
+const { makeCrud } = require('../utils/crud');
+const c = makeCrud('asset_categories', ['name','description']);
+r.use(authenticate);
+r.get('/', c.list);
+r.get('/:id', c.get);
+r.post('/', authorize('super_admin','admin','inventory_manager'), c.create);
+r.put('/:id', authorize('super_admin','admin','inventory_manager'), c.update);
+r.delete('/:id', authorize('super_admin','admin'), c.remove);
+module.exports = r;

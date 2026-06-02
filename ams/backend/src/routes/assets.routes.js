@@ -1,0 +1,14 @@
+const r = require('express').Router();
+const c = require('../controllers/assets.controller');
+const { authenticate, authorize } = require('../middleware/auth');
+const upload = require('../middleware/upload');
+r.use(authenticate);
+r.get('/', c.list);
+r.get('/export', c.export);
+r.get('/barcode/:barcode', c.getByBarcode);
+r.get('/:id', c.get);
+r.post('/', authorize('super_admin','admin','inventory_manager'), upload.single('image'), c.create);
+r.post('/bulk-import', authorize('super_admin','admin','inventory_manager'), c.bulkImport);
+r.put('/:id', authorize('super_admin','admin','inventory_manager'), upload.single('image'), c.update);
+r.delete('/:id', authorize('super_admin','admin'), c.remove);
+module.exports = r;

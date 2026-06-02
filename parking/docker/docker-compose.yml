@@ -1,0 +1,35 @@
+version: "3.9"
+services:
+  db:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: parking_system
+    ports: ["3306:3306"]
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ../database/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql
+
+  backend:
+    build: ../backend
+    depends_on: [db]
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: password
+      DB_NAME: parking_system
+      JWT_SECRET: change_me
+      CLIENT_URL: http://localhost:8080
+      PARKING_RATE_PER_HOUR: "2.50"
+      RESERVATION_HOLD_MINUTES: "15"
+    ports: ["5000:5000"]
+
+  frontend:
+    build: ../frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+
+volumes:
+  dbdata:

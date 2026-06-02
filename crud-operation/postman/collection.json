@@ -1,0 +1,42 @@
+{
+  "info": {
+    "name": "CRUD Management System",
+    "_postman_id": "f8e2c0a4-1f1a-4b34-9c4e-1c2a3b4d5e6f",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Register", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/register", "body": { "mode": "raw", "raw": "{\n  \"name\":\"Jane\",\n  \"email\":\"jane@example.com\",\n  \"password\":\"Secret@123\"\n}" } } },
+        { "name": "Login",    "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/login", "body": { "mode": "raw", "raw": "{\n  \"email\":\"admin@example.com\",\n  \"password\":\"Admin@123\",\n  \"remember\": true\n}" } } },
+        { "name": "Me",       "request": { "method": "GET",  "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/auth/me" } },
+        { "name": "Logout",   "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/auth/logout" } },
+        { "name": "Forgot",   "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/forgot-password", "body": { "mode": "raw", "raw": "{\"email\":\"admin@example.com\"}" } } },
+        { "name": "Reset",    "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/reset-password", "body": { "mode": "raw", "raw": "{\"token\":\"<token>\",\"password\":\"NewPass@123\"}" } } }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List",   "request": { "method": "GET",    "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/users?page=1&limit=10" } },
+        { "name": "Get",    "request": { "method": "GET",    "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/users/1" } },
+        { "name": "Create", "request": { "method": "POST",   "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/users", "body": { "mode": "formdata", "formdata": [ {"key":"name","value":"New User","type":"text"}, {"key":"email","value":"new@example.com","type":"text"}, {"key":"password","value":"Secret@123","type":"text"}, {"key":"role_id","value":"3","type":"text"} ] } } },
+        { "name": "Update", "request": { "method": "PUT",    "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/users/1", "body": { "mode": "formdata", "formdata": [{"key":"name","value":"Updated","type":"text"}] } } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/users/2" } },
+        { "name": "Bulk Delete", "request": { "method": "DELETE", "header": [{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/users/bulk", "body": { "mode": "raw", "raw": "{\"ids\":[2,3]}" } } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Stats",      "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/dashboard/stats" } },
+        { "name": "Activities", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/dashboard/activities" } }
+      ]
+    }
+  ]
+}

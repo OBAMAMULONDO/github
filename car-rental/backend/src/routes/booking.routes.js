@@ -1,0 +1,13 @@
+const r = require('express').Router();
+const c = require('../controllers/booking.controller');
+const { protect, authorize } = require('../middleware/auth');
+r.post('/',                protect, c.create);
+r.get('/me',               protect, c.myBookings);
+r.get('/',                 protect, authorize('admin','manager'), c.list);
+r.get('/:id',              protect, c.get);
+r.put('/:id/status',       protect, authorize('admin','manager'), c.updateStatus);
+r.put('/:id/cancel',       protect, c.cancel);
+r.get('/:id/invoice.pdf',  protect, c.invoice);
+r.get('/:id/agreement.pdf',protect, c.agreement);
+r.post('/:id/damage',      protect, authorize('admin','manager'), c.addDamageReport);
+module.exports = r;

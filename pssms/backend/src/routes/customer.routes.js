@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/customer.controller');
+const { authenticate, authorize } = require('../middleware/auth');
+r.use(authenticate);
+r.get('/', c.list);
+r.get('/:id', c.get);
+r.post('/', authorize('super_admin','sales_agent','property_manager'), c.create);
+r.put('/:id', authorize('super_admin','sales_agent','property_manager'), c.update);
+r.delete('/:id', authorize('super_admin'), c.remove);
+module.exports = r;
