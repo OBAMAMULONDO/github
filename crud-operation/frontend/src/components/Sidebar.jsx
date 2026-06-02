@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faGaugeHigh, faUsers, faClockRotateLeft, faGear, faUser, faXmark, faCubes, faFilePdf,
+  faChevronLeft, faChevronRight,
 } from '@fortawesome/free-solid-svg-icons';
 
 const items = [
@@ -14,19 +16,47 @@ const items = [
 ];
 
 export default function Sidebar({ open, onClose }) {
+  const [collapsed, setCollapsed] = useState(false);
+
   return (
     <>
       {open && <div onClick={onClose} className="fixed inset-0 bg-black/40 lg:hidden z-30" />}
-      <aside className={`fixed top-0 left-0 z-40 h-full w-64 bg-white dark:bg-slate-800 border-r border-slate-100 dark:border-slate-700 transform transition-transform lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100 dark:border-slate-700">
-          <div className="flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-100">
-            <FontAwesomeIcon icon={faCubes} className="text-brand-600" />
-            <span>CRUD Admin</span>
-          </div>
-          <button onClick={onClose} className="lg:hidden text-slate-500">
+      
+      <aside className={`
+        fixed top-0 left-0 z-40 h-full 
+        bg-white border-r border-slate-200 
+        transform transition-all duration-300 ease-in-out
+        ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+        ${collapsed ? 'w-20' : 'w-64'}
+      `}>
+        {/* Header */}
+        <div className={`h-16 flex items-center justify-between px-5 border-b border-slate-200 transition-all duration-300 ${collapsed ? 'justify-center px-2' : ''}`}>
+          {!collapsed && (
+            <div className="flex items-center gap-2 text-slate-800">
+              <FontAwesomeIcon icon={faCubes} className="text-blue-600" />
+              <span className="text-sm">CRUD Admin</span>
+            </div>
+          )}
+          {collapsed && (
+            <FontAwesomeIcon icon={faCubes} className="text-blue-600 text-lg" />
+          )}
+          
+          <button 
+            onClick={() => setCollapsed(!collapsed)} 
+            className="text-slate-400 hover:text-slate-600 transition hidden lg:block"
+          >
+            <FontAwesomeIcon icon={collapsed ? faChevronRight : faChevronLeft} />
+          </button>
+          
+          <button 
+            onClick={onClose} 
+            className="lg:hidden text-slate-500"
+          >
             <FontAwesomeIcon icon={faXmark} />
           </button>
         </div>
+
+        {/* Navigation */}
         <nav className="p-3 space-y-1">
           {items.map((it) => (
             <NavLink
@@ -34,18 +64,35 @@ export default function Sidebar({ open, onClose }) {
               to={it.to}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition ${
+                `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition duration-200 ${
+                  collapsed ? 'justify-center' : ''
+                } ${
                   isActive
-                    ? 'bg-brand-50 text-brand-700 dark:bg-slate-700 dark:text-white'
-                    : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'text-slate-600 hover:bg-slate-50'
                 }`
               }
+              title={collapsed ? it.label : ''}
             >
               <FontAwesomeIcon icon={it.icon} className="w-4" />
-              <span>{it.label}</span>
+              {!collapsed && <span>{it.label}</span>}
             </NavLink>
           ))}
         </nav>
+
+        {/* Optional: Collapse hint at bottom */}
+        {!collapsed && (
+          <div className="absolute bottom-4 left-3 right-3 p-3 rounded-lg bg-slate-50 text-slate-400 text-xs text-center">
+            Click ← to minimize
+          </div>
+        )}
+        {collapsed && (
+          <div className="absolute bottom-4 left-0 right-0 flex justify-center">
+            <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+              <FontAwesomeIcon icon={faChevronRight} className="text-slate-400 text-xs" />
+            </div>
+          </div>
+        )}
       </aside>
     </>
   );

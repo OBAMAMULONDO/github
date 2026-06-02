@@ -11,8 +11,8 @@ export default function ConfirmModal({ open, title = 'Are you sure?', message, o
             <FontAwesomeIcon icon={faTriangleExclamation} />
           </div>
           <div className="flex-1">
-            <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">{title}</h3>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{message}</p>
+            <h3 className="text-lg font-semibold text-slate-800">{title}</h3>
+            <p className="mt-1 text-sm text-slate-500">{message}</p>
           </div>
         </div>
         <div className="mt-5 flex justify-end gap-2">

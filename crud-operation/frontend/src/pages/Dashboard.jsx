@@ -23,7 +23,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">Dashboard</h1>
+        <h1 className="text-2xl font-bold text-slate-800">Dashboard</h1>
         <p className="text-sm text-slate-500">Overview of your application</p>
       </div>
 
@@ -34,7 +34,7 @@ export default function Dashboard() {
               <FontAwesomeIcon icon={c.icon} />
             </div>
             <div>
-              <div className="text-2xl font-bold text-slate-800 dark:text-slate-100">{c.value}</div>
+              <div className="text-2xl font-bold text-slate-800">{c.value}</div>
               <div className="text-sm text-slate-500">{c.label}</div>
             </div>
           </div>
@@ -43,7 +43,7 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="card p-5 lg:col-span-2">
-          <h2 className="font-semibold text-slate-800 dark:text-slate-100 mb-4">New users (last 7 days)</h2>
+          <h2 className="font-semibold text-slate-800 mb-4">New users (last 7 days)</h2>
           <div className="h-64">
             <ResponsiveContainer>
               <LineChart data={stats?.chart || []}>
@@ -58,12 +58,12 @@ export default function Dashboard() {
         </div>
 
         <div className="card p-5">
-          <h2 className="font-semibold text-slate-800 dark:text-slate-100 mb-4">Recent Activity</h2>
+          <h2 className="font-semibold text-slate-800 mb-4">Recent Activity</h2>
           <ul className="space-y-3">
             {acts.length === 0 && <li className="text-sm text-slate-500">No activity yet</li>}
             {acts.map((a) => (
               <li key={a.id} className="text-sm">
-                <div className="font-medium text-slate-700 dark:text-slate-200">{a.user_name || 'System'}</div>
+                <div className="font-medium text-slate-700">{a.user_name || 'System'}</div>
                 <div className="text-slate-500">{a.action} {a.entity ? `· ${a.entity}` : ''}</div>
                 <div className="text-xs text-slate-400">{new Date(a.created_at).toLocaleString()}</div>
               </li>

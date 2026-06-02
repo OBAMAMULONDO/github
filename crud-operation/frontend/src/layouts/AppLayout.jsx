@@ -7,7 +7,7 @@ import { useState } from 'react';
 export default function AppLayout() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-900">
+    <div className="min-h-screen flex bg-slate-50">
       <Sidebar open={open} onClose={() => setOpen(false)} />
       <div className="flex-1 flex flex-col lg:ml-64">
         <Navbar onMenu={() => setOpen(true)} />

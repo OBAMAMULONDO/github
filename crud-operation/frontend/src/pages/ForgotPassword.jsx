@@ -1,26 +1,47 @@
-import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import { authApi } from '../api';
 
 export default function ForgotPassword() {
-  const { register, handleSubmit } = useForm();
-  const onSubmit = async (data) => {
-    try { await authApi.forgot(data); toast.success('Check your email'); }
-    catch { toast.error('Request failed'); }
-  };
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="card w-full max-w-md p-8">
-        <h1 className="text-2xl font-bold text-slate-800 mb-2">Forgot password</h1>
-        <p className="text-sm text-slate-500 mb-6">Enter your email and we'll send a reset link.</p>
-        <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
-          <input className="input" placeholder="you@example.com" {...register('email', { required: true })} />
-          <button className="btn-primary w-full">Send reset link</button>
+    <div className="min-h-screen flex items-center justify-center p-4 bg-white">
+      <div className="w-full max-w-md p-8 border border-slate-200 rounded-3xl shadow-sm">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-2xl text-slate-800 mb-2">Forgot password</h1>
+          <p className="text-sm text-slate-500">
+            Enter your email and we'll send a reset link
+          </p>
+        </div>
+
+        {/* Form */}
+        <form className="space-y-5">
+          <div>
+            <label className="block text-sm text-slate-700 mb-2">
+              Email address
+            </label>
+            <input
+              type="email"
+              placeholder="you@example.com"
+              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="w-full py-3 rounded-xl bg-slate-900 text-white text-sm hover:bg-slate-800 transition"
+          >
+            Send reset link
+          </button>
         </form>
-        <p className="mt-6 text-center text-sm">
-          <Link to="/login" className="text-brand-600 hover:underline">Back to login</Link>
-        </p>
+
+        {/* Footer */}
+        <div className="mt-8 text-center">
+          <Link 
+            to="/login" 
+            className="text-sm text-blue-600 hover:text-blue-700 transition"
+          >
+            Back to login
+          </Link>
+        </div>
       </div>
     </div>
   );
